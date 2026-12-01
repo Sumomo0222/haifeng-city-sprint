@@ -274,7 +274,7 @@ function spawnConfetti(){const cols=['#FF6B8A','#22D3EE','#FFD23D','#FFFFFF','#5
 function proj(wx,wy,dz){const dx=wx-G.camX,dy=wy-G.camY,zc=dz*PCT-dy*PST;if(zc<=0.02)return null;const s=PK/zc;return{x:PCX+dx*s,y:PCY-(dy*PCT+dz*PST)*s,s};}
 function roadY(z){const i=clamp(Math.floor(z/SEGL),0,segs.length-1),s=segs[i];return lerp(s.y0,s.y,z/SEGL-i);}
 function poly(a,b,c,d,e,f,g,h){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.lineTo(e,f);ctx.lineTo(g,h);ctx.closePath();ctx.fill();}
-const scratch=[];for(let i=0;i<DRAW;i++)scratch.push({});const deferred=[];
+const scratch=[];for(let i=0;i<DRAW;i++)scratch.push({});const deferred=[];window.__dbg={scratch,segs,cam:()=>cam,ctx};
 function render(){PK=cam.k;PCT=cam.cosT;PST=cam.sinT;PCX=cam.cx;PCY=cam.cy;G.camY=roadY(G.camZ)+cam.camH;ctx.save();if(G.shake>0)ctx.translate((Math.random()-0.5)*G.shake*16,(Math.random()-0.5)*G.shake*16);drawBG();drawRoad();drawCat();for(const[l,S]of deferred)drawObjs(l,S);deferred.length=0;drawFx();ctx.restore();}
 function drawBG(){const th=themeAt(G.dist),hy=cam.hy,t01=clamp(th,0,1),t12=clamp(th-1,0,1);
  let g=ctx.createLinearGradient(0,0,0,hy);g.addColorStop(0,rgb(tri(PH[0].top,PH[1].top,PH[2].top,th)));g.addColorStop(0.62,rgb(tri(PH[0].mid,PH[1].mid,PH[2].mid,th)));g.addColorStop(1,rgb(tri(PH[0].hor,PH[1].hor,PH[2].hor,th)));ctx.fillStyle=g;ctx.fillRect(-20,-20,W+40,hy+21);
