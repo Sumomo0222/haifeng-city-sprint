@@ -124,7 +124,7 @@ let W=0,H=0,dpr=1,cam=null,curveScale=0.01,PK=1,PCT=1,PST=0,PCX=0,PCY=0;
 const PH=[
 {top:'#2FA9F0',mid:'#7FD8FB',hor:'#CDF5FF',far:'#3CB6F2',farLow:'#1F8FD6',gL:'#F9E5A6',gR:'#8EDF77',wall:'#D8A66B',road:'#6E7C98',road2:'#687691',cA:'#FF7A9A',cB:'#FFFFFF',line:'#FFFFFF',rail:'#27CFC3',post:'#FFFFFF',led:'#FFFFFF',sun:'#FFF3A6'},
 {top:'#6A5AE8',mid:'#FF7DAE',hor:'#FFD77E',far:'#8E80CC',farLow:'#6A61B0',gL:'#7B74BA',gR:'#7B74BA',wall:'#CBC4EC',road:'#75749A',road2:'#6E6D92',cA:'#FFB347',cB:'#FFF7EA',line:'#FFFFFF',rail:'#5C7BE6',post:'#CFD5E8',led:'#FFFFFF',sun:'#FF8A3D'},
-{top:'#111540',mid:'#2A2268',hor:'#4E3190',far:'#2E3169',farLow:'#191B42',gL:'#4A4D8E',gR:'#4A4D8E',wall:'#3A3D7A',road:'#3E4272',road2:'#393D6C',cA:'#FF3CAC',cB:'#22D3EE',line:'#BDF6FF',rail:'#FF3CAC',post:'#2C2F5E',led:'#FFD6F0',sun:'#FF8A3D'}
+{top:'#111540',mid:'#2A2268',hor:'#4E3190',far:'#2E3169',farLow:'#191B42',gL:'#4A4D8E',gR:'#4A4D8E',wall:'#3A3D7A',road:'#2A2E5E',road2:'#252956',cA:'#FF3CAC',cB:'#22D3EE',line:'#BDF6FF',rail:'#FF3CAC',post:'#2C2F5E',led:'#FFD6F0',sun:'#FF8A3D'}
 ].map(p=>{const o={};for(const k in p)o[k]=hex(p[k]);return o;});
 const themeAt=z=>z<320?0:z<420?(z-320)/100:z<620?1:z<720?1+(z-620)/100:2;
 
